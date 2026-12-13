@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskwise, dosya arama ve disk haritası</title>
+<meta name="description" content="Windows için dosya arama ve disk haritası. Yazarken bulur, neyin yer kapladığını gösterir. Dosyaların bilgisayarından çıkmaz. Ücretsiz ve Türkçe.">
+<meta property="og:title" content="Diskwise"><meta property="og:description" content="Yazarken dosya bulur, neyin yer kapladığını gösterir."><meta property="og:image" content="https://redwhitelabs.github.io/diskwise/img/paylasim.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://redwhitelabs.github.io/diskwise/">
+<link rel="icon" href="img/icon.png">
+<style>
+  * { box-sizing: border-box; }
+  :root { --g: clamp(20px, 4vw, 56px); }
+  body { margin: 0; background: #242424; color: #ececec; font: 400 17px/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+  h1, p, dl, dd { margin: 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .top { display: flex; align-items: center; gap: 20px; padding: 46px var(--g) 8px; }
+  .top img { width: 56px; height: 56px; }
+  h1 { font-size: 46px; font-weight: 600; line-height: 1; }
+  .say { padding: 14px var(--g) 34px; max-width: 46ch; box-sizing: content-box; font-size: 19px; color: #c4c4c4; }
+  .shot { display: block; width: calc(100% - 2 * var(--g)); max-width: 1060px; height: auto; margin: 0 var(--g); }
+  .cmds { position: sticky; bottom: 0; z-index: 2; display: flex; min-height: 72px; margin-top: 40px; background: #1a1a1a; overflow-x: auto; }
+  .cmds > * { flex: none; display: flex; flex-direction: column; justify-content: center; padding: 10px 26px; font-weight: 600; line-height: 1.35; }
+  .cmds span { font-weight: 400; font-size: 14px; color: #9c9c9c; }
+  .cmds a { padding: 10px 34px 10px var(--g); background: #2270bd; color: #fff; font-size: 19px; text-decoration: none; } .cmds a:hover { background: #2878c6; } .cmds a span { color: #fff; }
+  .table { padding: 30px var(--g) 72px; }
+  .table dl { max-width: 1060px; }
+  .table dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 4px 28px; padding: 22px 0; border-top: 1px solid #454545; }
+  .table dt { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .table dd { max-width: 66ch; color: #bdbdbd; } .table b { color: #fff; font-weight: 600; }
+  .table dd p + p { margin-top: 10px; }
+  @media (max-width: 800px) { .table dl > div { grid-template-columns: 1fr; } .top { padding-top: 30px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><img src="img/icon.png" alt=""><h1>Diskwise</h1></div>
+  <p class="say">Dosyanın adını yazmaya başla, hangi diskte olduğunu düşünme. Neyin yer kapladığını da gösterir.</p>
+</header>
+<main>
+  <img class="shot" src="img/uygulama.webp" width="1520" height="1000" alt="Diskwise hızlı arama penceresi. sozlesme yazılmış, farklı disklerdeki sözleşme dosyaları listelenmiş.">
+  <nav class="cmds">
+    <a href="https://github.com/RedWhiteLabs/diskwise/releases/latest/download/DiskwiseSetup.exe">İndir<span>Ücretsiz, 8 MB</span></a>
+    <div>Hızlı ara<span>Alt Boşluk</span></div><div>Aç<span>Enter</span></div><div>Klasöründe göster<span>Ctrl Enter</span></div><div>Yolunu kopyala<span>Ctrl C</span></div>
+  </nav>
+  <section class="table"><dl>
+    <div><dt>Arama</dt><dd>Bütün disklerde arar. Kelimelerin sırası fark etmez, biri klasör adında da olabilir. “musteri” yazınca “müşteri” de çıkar. Yeni, taşınan ve silinen dosyalar birkaç saniyede listeye yansır.</dd></div>
+    <div><dt>Süzme</dt><dd>Türe, boyuta, tarihe ve klasöre göre. Düğmelerle ya da yazarak: <b>ext:pdf</b>, <b>tür:video</b>, <b>size:&gt;1gb</b>, <b>date:bugün</b>.</dd></div>
+    <div><dt>Disk haritası</dt><dd>Her klasör diskte kapladığı yer kadar büyük görünür. Son taramadan beri en çok büyüyen klasörleri de listeler.</dd></div>
+    <div><dt>Düzenle</dt><dd>Dağınık klasörü önizlemeyle tek tek ya da toplu sıralar. Sen Uygula demeden hiçbir dosya yerinden oynamaz, taşıma geri alınabilir.</dd></div>
+    <div><dt>Silme</dt><dd>Arama hiçbir dosyayı silmez ya da taşımaz. Sildiklerin, kalıcı silmeyi kendin seçmedikçe Geri Dönüşüm Kutusu’na gider.</dd></div>
+    <div><dt>Gizlilik</dt><dd>Hesap yok, yükleme yok. İnternete yalnızca günde bir, GitHub’da yeni sürüm var mı diye bakmak için çıkar. Hakkında penceresinden kapanır.</dd></div>
+    <div><dt>Güncelleme</dt><dd>Yeni sürümü haber verir, sen onaylayınca kendisi indirip kurar. <a href="https://github.com/RedWhiteLabs/diskwise/releases">Neler değişti</a></dd></div>
+    <div><dt>Kurulum</dt><dd><p>Windows 10 ve 11. Yönetici izni ister: hızlı olması Windows’un dosya tablosunu doğrudan okumasından gelir, bunu yalnızca yönetici yapabilir. Çok dosyalı bir bilgisayarda 1 GB kadar bellek kullanabilir.</p><p>Programın dijital sertifikası yok, bu yüzden Windows ilk açılışta “bilgisayarınızı korudu” der. <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b>.</p></dd></div>
+    <div><dt>Diğerleri</dt><dd>Aynı elden çıkan <a href="https://redwhitelabs.github.io/capto/">Capto</a> ekran görüntüsü alır, <a href="https://redwhitelabs.github.io/lenso/">Lenso</a> fotoğraf ve video gösterir, <a href="https://redwhitelabs.github.io/fabro/">Fabro</a> dosya dönüştürür.</dd></div>
+  </dl></section>
+</main>
+</body>
+</html>
